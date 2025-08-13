@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>태재대학교 - 메인 페이지</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><rect fill="%23f0f0f0" width="1000" height="600"/><text x="50%" y="50%" text-anchor="middle" dy=".3em" font-size="40" fill="%23ccc">태재대학교 캠퍼스</text></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 60px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            margin-bottom: 20px;
+        }
+        
+        .footer-content p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 20px;
+            color: #95a5a6;
+        }
+        
+        [data-key] {
+            position: relative;
+        }
+        
+        [data-key]:hover {
+            cursor: text;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="/assets/emblem-full-color.png" alt="태재대학교 로고">
+                    <div>
+                        <h2 data-key="header.title">태재대학교</h2>
+                        <p data-key="header.subtitle" style="font-size: 0.9rem; opacity: 0.8;">TAEJAE UNIVERSITY</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" data-key="nav.about">대학소개</a></li>
+                        <li><a href="#" data-key="nav.academics">학과안내</a></li>
+                        <li><a href="#" data-key="nav.admissions">입학안내</a></li>
+                        <li><a href="#" data-key="nav.campus">캠퍼스</a></li>
+                        <li><a href="#" data-key="nav.contact">문의</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-key="hero.title">꿈을 현실로 만드는 대학</h1>
+                <p data-key="hero.description">태재대학교에서 여러분의 미래를 설계하고 글로벌 리더로 성장하세요</p>
+                <a href="#" class="cta-button" data-key="hero.cta">입학 상담 신청</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-key="features.title">왜 태재대학교인가?</h2>
+            <p class="section-subtitle" data-key="features.subtitle">최고의 교육 환경과 혁신적인 프로그램으로 여러분의 성공을 지원합니다</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3 data-key="feature1.title">우수한 교육과정</h3>
+                    <p data-key="feature1.description">산업 수요에 맞춘 실무 중심의 교육과정으로 취업률 95% 이상을 달성하고 있습니다.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3 data-key="feature2.title">최신 시설</h3>
+                    <p data-key="feature2.description">최첨단 실험실과 강의실, 도서관 등 최고의 학습 환경을 제공합니다.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3 data-key="feature3.title">산학협력</h3>
+                    <p data-key="feature3.description">다양한 기업들과의 긴밀한 협력을 통해 실무 경험과 취업 기회를 제공합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 data-key="stat1.number">15,000+</h3>
+                    <p data-key="stat1.label">재학생</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-key="stat2.number">95%</h3>
+                    <p data-key="stat2.label">취업률</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-key="stat3.number">50+</h3>
+                    <p data-key="stat3.label">학과</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-key="stat4.number">70년</h3>
+                    <p data-key="stat4.label">전통</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p data-key="footer.address">주소: 서울특별시 강남구 테헤란로 123</p>
+                <p data-key="footer.phone">전화: 02-1234-5678</p>
+                <p data-key="footer.email">이메일: info@taejae.ac.kr</p>
+            </div>
+            <div class="footer-bottom">
+                <p data-key="footer.copyright">&copy; 2024 태재대학교. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
